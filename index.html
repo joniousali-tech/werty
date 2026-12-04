@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426"><title>دیدبان هوا | مرکز پایش هواشناسی</title>
+<link rel="preconnect" href="https://api.open-meteo.com"><link rel="preconnect" href="https://api.rainviewer.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <a class="brand" href="#"><span class="logo">☼</span><span><b>دیدبان هوا</b><small>مرکز پایش و پیش‌بینی جوی</small></span></a>
+ <div class="header-meta"><span class="live"><i></i> اتصال برخط</span><span id="clock">—</span><button id="locateBtn" class="outline-btn">⌖ موقعیت من</button></div>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="kicker">ATMOSPHERIC INTELLIGENCE / 01</div><h1>مرکز پایش <em>هواشناسی</em></h1><p>نمای یکپارچه شرایط جوی و هشدارهای مبتنی بر داده‌های پیش‌بینی</p></div>
+  <div class="search"><label for="cityInput">جست‌وجوی موقعیت</label><div><input id="cityInput" placeholder="نام شهر را وارد کنید..." autocomplete="off"><button id="searchBtn">نمایش</button></div><div class="search-tools"><button type="button" id="urmiaBtn" class="city-chip">☀ ارومیه</button><small id="searchStatus">موقعیت پیش‌فرض: باکو، جمهوری آذربایجان</small></div></div>
+ </section>
+ <section class="overview">
+  <article class="current panel">
+   <div class="panel-head"><div><span class="eyebrow">CURRENT CONDITIONS</span><h2 id="placeName">باکو</h2><p id="placeMeta">جمهوری آذربایجان</p></div><span class="pill">اکنون</span></div>
+   <div id="currentBody" class="current-body"><div class="loading">در حال دریافت داده‌ها…</div></div>
+   <div class="current-stats" id="currentStats"></div>
+  </article>
+  <aside class="alerts panel">
+   <div class="panel-head"><div><span class="eyebrow">WEATHER ALERTS</span><h2>هشدارهای جوی</h2></div><span id="alertCount" class="pill neutral">در حال بررسی</span></div>
+   <div id="alertsList" class="alerts-list"><div class="loading">تحلیل شرایط جوی…</div></div>
+   <div class="alert-foot">هشدارهای این بخش بر اساس آستانه‌های مدل پیش‌بینی تولید می‌شوند و هشدار رسمی دولتی نیستند.</div>
+  </aside>
+ </section>
+ <section class="section-title"><div><span class="eyebrow">FORECAST</span><h2>پیش‌بینی هفت‌روزه</h2><p>بیشینه، کمینه و احتمال بارش</p></div><span class="unit-note">دمـا بر حسب °C</span></section>
+ <section id="daily" class="daily-grid"><div class="loading">در حال دریافت…</div></section>
+ <section class="section-title"><div><span class="eyebrow">HOURLY OUTLOOK</span><h2>روند ۲۴ ساعت آینده</h2><p>تغییرات دما و احتمال بارش در ساعات پیش‌رو</p></div></section>
+ <section class="panel hourly-panel"><div id="hourly" class="hourly-strip"><div class="loading">در حال دریافت…</div></div></section>
+ <section class="section-title"><div><span class="eyebrow">ATMOSPHERIC PARAMETERS</span><h2>شاخص‌های تکمیلی</h2></div></section>
+ <section id="metrics" class="metrics-grid"></section>
+ <section class="disclaimer panel"><b>درباره دقت و منابع</b><p>پیش‌بینی‌ها از Open‑Meteo دریافت می‌شوند و بر پایه مدل‌های عددی هواشناسی هستند. نبود هشدار محاسباتی به معنی نبود خطر نیست. برای تصمیم‌های ایمنی، اطلاعیه‌های رسمی سازمان هواشناسی و مدیریت بحران منطقه را ملاک قرار دهید.</p><div class="credits"><a href="https://open-meteo.com/" target="_blank" rel="noopener">داده پیش‌بینی: Open‑Meteo</a></div></section>
+</main>
+<footer><span>© <span id="year"></span> دیدبان هوا</span><span id="lastUpdated">آخرین دریافت: —</span><span>داشبورد اطلاعاتی؛ نه سامانه رسمی هشدار اضطراری</span></footer>
+</div>
+<script src="app.js"></script>
+</body></html>
